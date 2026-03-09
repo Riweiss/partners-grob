@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Partner Map</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+    #map {
+      height: 100vh;
+      width: 100%;
+    }
+    .leaflet-control-attribution {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    const map = L.map('map', {
+      center: [20, 0],
+      zoom: 2,
+      zoomSnap: 0.1,
+      worldCopyJump: true
+    });
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 18,
+    }).addTo(map);
+
+    const locations = [
+      { lat: 51.109745, lng: 16.901582, name: "Demero, Poland" },
+      { lat: 50.011989, lng: 36.220920, name: "Cominpro, Ukraine" },
+      { lat: 33.974569, lng: -84.099491, name: "Framo Morat Inc., USA" },
+      { lat: 27.4342, lng: -82.4303, name: "Maedler North America" },
+      { lat: 32.085974, lng: 34.858449, name: "Medital Ltd, Israel" },
+      { lat: 48.736750, lng: 9.164841, name: "MÄDLER GmbH, Germany" },
+      { lat: 51.177324, lng: 6.867071, name: "MÄDLER Subsidiary Düsseldorf, Germany" },
+      { lat: 53.622650, lng: 10.227803, name: "MÄDLER Subsidiary Hamburg, Germany" },
+      { lat: 49.812919, lng: 9.979125, name: "Max Lamb GmbH & Co. KG, Germany" },
+      { lat: 53.174653, lng: 8.635150, name: "Hausmann + Haensgen GmbH & Co. KG, Germany" },
+      { lat: 48.198032, lng: 16.343918, name: "MÄDLER Österreich GmbH, Austria" },
+      { lat: 29.341529, lng: 120.108814, name: "Zhuji Grob Electromechanical Co.,Ltd, China" },
+      { lat: 60.283462, lng: 24.814452, name: "EIE Maskin Oy, Finland" },
+      { lat: 48.626864, lng: 1.816077, name: "Cetic, France" },
+      { lat: 47.780938, lng: 7.229799, name: "Kübler Group, France" },
+      { lat: 52.036752, lng: -0.335565, name: "Drive Lines Technologies Ltd., UK" },
+      { lat: 52.036621, lng: -0.335709, name: "R A Rodriguez, UK" },
+      { lat: 28.492611, lng: 77.143285, name: "Plaksa Group, India" },
+      { lat: 45.504928, lng: 9.241271, name: "RISAM Srl, Italy" },
+      { lat: 52.031715, lng: 4.651370, name: "AXIS & Stuifmeel B.V., Netherlands" },
+      { lat: -36.9186, lng: 174.8393, name: "Motion, New Zealand" },
+      { lat: 59.915553, lng: 10.846912, name: "EIE Maskin AS, Norway" },
+      { lat: 37.525820, lng: 126.776536, name: "Alphatec, South Korea" },
+      { lat: 59.262419, lng: 18.040550, name: "EIE Maskin AB, Sweden" },
+      { lat: 47.691416, lng: 8.643337, name: "Mädler norm Antrieb AG, Switzerland" },
+      { lat: 38.4642, lng: 27.1050, name: "Framo Morat Hareketli Sistemler San. ve Tic. Ltd. Sti." },
+      { lat: 31.176254, lng: 121.436546, name: "Shanghai Tingfu Industrial Development Co., Ltd, China" },
+      { lat: -31.974809, lng: 116.056149, name: "Mechanical Components Pty Ltd, Australia" },
+      { lat: 55.641403, lng: 12.076289, name: "Regal A/S, Denmark" }
+    ];
+
+    locations.forEach(loc => {
+      L.marker([loc.lat, loc.lng]).addTo(map).bindPopup(loc.name);
+    });
+  </script>
+</body>
+</html>
